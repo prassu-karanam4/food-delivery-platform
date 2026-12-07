@@ -56,12 +56,17 @@ export function getSeedCoupons(): PlatformCoupon[] {
 }
 
 export function getSeedReviews(): PlatformReview[] {
-  const [r1, r2, r3] = RESTAURANTS;
-  return [
-    { id: "prev1", restaurantId: r1.id, restaurantName: r1.name, customerName: "Ananya Rao", rating: 5, comment: "Best biryani in the area!", date: daysAgo(3), isHidden: false },
-    { id: "prev2", restaurantId: r2.id, restaurantName: r2.name, customerName: "Rahul Mehta", rating: 2, comment: "Pizza arrived cold and late.", date: daysAgo(5), isHidden: false },
-    { id: "prev3", restaurantId: r3.id, restaurantName: r3.name, customerName: "Priya Sharma", rating: 4, comment: "Great burgers, quick delivery.", date: daysAgo(8), isHidden: false },
-  ];
+ const [r1, r2, r3] = RESTAURANTS;
+
+if (!r1 || !r2 || !r3) {
+  throw new Error("At least three restaurants are required to generate seed reviews.");
+}
+
+return [
+  { id: "prev1", restaurantId: r1.id, restaurantName: r1.name, customerName: "Ananya Rao", rating: 5, comment: "Best biryani in the area!", date: daysAgo(3), isHidden: false },
+  { id: "prev2", restaurantId: r2.id, restaurantName: r2.name, customerName: "Rahul Mehta", rating: 2, comment: "Pizza arrived cold and late.", date: daysAgo(5), isHidden: false },
+  { id: "prev3", restaurantId: r3.id, restaurantName: r3.name, customerName: "Priya Sharma", rating: 4, comment: "Great burgers, quick delivery.", date: daysAgo(8), isHidden: false },
+];
 }
 
 export function getSeedTickets(): SupportTicket[] {

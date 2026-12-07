@@ -39,11 +39,20 @@ export default function VendorAnalyticsPage() {
   const topItems = Object.values(
     orders
       .flatMap((o) => o.items)
-      .reduce<Record<string, { name: string; quantity: number }>>((acc, item) => {
-        acc[item.name] = acc[item.name] ?? { name: item.name, quantity: 0 };
-        acc[item.name].quantity += item.quantity;
-        return acc;
-      }, {})
+     .reduce<Record<string, { name: string; quantity: number }>>((acc, item) => {
+  const existingItem = acc[item.name];
+
+  if (existingItem) {
+    existingItem.quantity += item.quantity;
+  } else {
+    acc[item.name] = {
+      name: item.name,
+      quantity: item.quantity,
+    };
+  }
+
+  return acc;
+}, {})
   )
     .sort((a, b) => b.quantity - a.quantity)
     .slice(0, 5);
